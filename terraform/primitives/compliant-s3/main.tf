@@ -37,25 +37,28 @@ resource "aws_s3_bucket" "primary" {
 }
 # terraform/primitives/compliant-s3/main.tf (continued)
 
-# SC-28: Protection of information at rest.
-# AES-256 keeps this lab simple. The commented block below shows how you'd
-# switch to KMS-managed keys, covered in a later lab.
+# SC-28 / SC-12: Protection of information at rest with a customer-managed key.
+# A CMK gives us key ownership, rotation, and a CloudTrail record of every use.
+resource "aws_kms_key" "bucket" {
+  description             = "CMK for ${local.primary_name}"
+  enable_key_rotation     = true
+  deletion_window_in_days = 7
+}
+
+resource "aws_kms_alias" "bucket" {
+  name          = "alias/${var.project_name}-${var.environment}-data"
+  target_key_id = aws_kms_key.bucket.key_id
+}
+
 resource "aws_s3_bucket_server_side_encryption_configuration" "primary" {
   bucket = aws_s3_bucket.primary.id
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.bucket.arn
     }
+    bucket_key_enabled = true
   }
-
-  # KMS teaser:
-  # rule {
-  #   apply_server_side_encryption_by_default {
-  #     sse_algorithm     = "aws:kms"
-  #     kms_master_key_id = aws_kms_key.bucket.arn
-  #   }
-  #   bucket_key_enabled = true
-  # }
 }
 
 # CM-6: Versioning preserves prior object states for recovery and audit.
@@ -94,6 +97,10 @@ resource "aws_s3_bucket_acl" "log" {
   acl        = "log-delivery-write"
 }
 
+# Risk acceptance: S3 server access logging only delivers to target buckets
+# encrypted with SSE-S3 (AES256); SSE-KMS is not supported for log targets.
+# The log bucket therefore stays on AES256 by design.
+#tfsec:ignore:aws-s3-encryption-customer-key
 resource "aws_s3_bucket_server_side_encryption_configuration" "log" {
   bucket = aws_s3_bucket.log.id
   rule {
