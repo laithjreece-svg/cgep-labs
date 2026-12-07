@@ -21,7 +21,6 @@ jobs:
 
       - uses: google-github-actions/setup-gcloud@v2
 
-      - run: gcloud storage ls
 
       - name: Prove keyless identity
         run: |
