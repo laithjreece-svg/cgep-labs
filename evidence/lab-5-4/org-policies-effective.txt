@@ -1,0 +1,15 @@
+== storage.uniformBucketLevelAccess
+name: projects/449087827837/policies/storage.uniformBucketLevelAccess
+spec:
+  rules:
+  - enforce: true
+== iam.disableServiceAccountKeyCreation
+name: projects/449087827837/policies/iam.disableServiceAccountKeyCreation
+spec:
+  rules:
+  - enforce: true
+== compute.requireOsLogin
+name: projects/449087827837/policies/compute.requireOsLogin
+spec:
+  rules:
+  - enforce: false
