@@ -16,22 +16,8 @@ jobs:
 
       - uses: google-github-actions/auth@v2
         with:
-          workload_identity_provider: [33m╷[0m[0m
-[33m│[0m [0m[1m[33mWarning: [0m[0m[1mNo outputs found[0m
-[33m│[0m [0m
-[33m│[0m [0m[0mThe state file either has no outputs defined, or all the defined outputs are empty. Please define
-[33m│[0m [0man output in your configuration with the `output` keyword and run `terraform refresh` for it to
-[33m│[0m [0mbecome available. If you are using interpolation, please verify the interpolated value is not
-[33m│[0m [0mempty. You can use the `terraform console` command to assist.
-[33m╵[0m[0m
-          service_account: [33m╷[0m[0m
-[33m│[0m [0m[1m[33mWarning: [0m[0m[1mNo outputs found[0m
-[33m│[0m [0m
-[33m│[0m [0m[0mThe state file either has no outputs defined, or all the defined outputs are empty. Please define
-[33m│[0m [0man output in your configuration with the `output` keyword and run `terraform refresh` for it to
-[33m│[0m [0mbecome available. If you are using interpolation, please verify the interpolated value is not
-[33m│[0m [0mempty. You can use the `terraform console` command to assist.
-[33m╵[0m[0m
+          workload_identity_provider: projects/449087827837/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: cgep-grc-gate-sa@eco-folder-511312-j2.iam.gserviceaccount.com
 
       - uses: google-github-actions/setup-gcloud@v2
 
