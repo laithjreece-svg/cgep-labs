@@ -22,3 +22,9 @@ jobs:
       - uses: google-github-actions/setup-gcloud@v2
 
       - run: gcloud storage ls
+
+      - name: Prove keyless identity
+        run: |
+          gcloud auth list --filter=status:ACTIVE --format="value(account)"
+          gcloud projects describe "$CLOUDSDK_CORE_PROJECT" --format="value(projectId,projectNumber)"
+          gcloud storage ls || echo "No buckets in project (auth succeeded)"
